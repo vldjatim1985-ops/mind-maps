@@ -143,6 +143,7 @@ textarea.fld{min-height:110px;resize:vertical;font-weight:500}
 .btn.danger{background:var(--danger);color:#fff}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:10px;z-index:90;font-size:13px;box-shadow:var(--shadow)}
 
+@media (max-width:1050px){ .top .lbl{display:none} .status span{max-width:150px;overflow:hidden;text-overflow:ellipsis} }
 /* телефон */
 .bar{display:none}
 .scrim{display:none}
@@ -172,11 +173,11 @@ textarea.fld{min-height:110px;resize:vertical;font-weight:500}
   <button class="btn" id="bUndo" title="Отменить (⌘Z)"><svg class="i"><use href="#i-undo"/></svg></button>
   <button class="btn" id="bRedo" title="Повторить (⇧⌘Z)"><svg class="i"><use href="#i-redo"/></svg></button>
   <span class="sep hide-m"></span>
-  <button class="btn hide-m" id="bChild" title="Подтема (Tab)"><svg class="i"><use href="#i-child"/></svg>Подтема</button>
-  <button class="btn hide-m" id="bSib" title="Тема рядом (Enter)"><svg class="i"><use href="#i-plus"/></svg>Тема</button>
+  <button class="btn hide-m" id="bChild" title="Подтема (Tab)"><svg class="i"><use href="#i-child"/></svg><span class="lbl">Подтема</span></button>
+  <button class="btn hide-m" id="bSib" title="Тема рядом (Enter)"><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Тема</span></button>
   <span class="sep hide-m"></span>
-  <button class="btn hide-m" id="bStyle" title="Оформление"><svg class="i"><use href="#i-brush"/></svg>Оформление</button>
-  <button class="btn" id="bExport" title="Экспорт и импорт"><svg class="i"><use href="#i-share"/></svg><span class="hide-m">Экспорт</span></button>
+  <button class="btn hide-m" id="bStyle" title="Оформление"><svg class="i"><use href="#i-brush"/></svg><span class="lbl">Оформление</span></button>
+  <button class="btn" id="bExport" title="Экспорт и импорт"><svg class="i"><use href="#i-share"/></svg><span class="hide-m lbl">Экспорт</span></button>
 </header>
 
 <div class="main">
@@ -1066,6 +1067,8 @@ function boot(){
   openMap(id); renderMaps(); scheduleSync();
 }
 (async function start(){
+  let lw = vp.clientWidth, lh = vp.clientHeight;
+  new ResizeObserver(() => { const w = vp.clientWidth, h = vp.clientHeight; if (lw && lh && doc){ view.tx += (w - lw)/2; view.ty += (h - lh)/2; applyView(); } lw = w; lh = h; }).observe(vp);
   applyUiTheme();
   if (ui.side && innerWidth > 760) toggleSide(true);
   if (matchMedia('(pointer:coarse)').matches) $('#hint').style.display = 'none';
@@ -1083,8 +1086,7 @@ function boot(){
   addEventListener('online', () => user && sync());
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && user) sync(); });
   setInterval(() => { if (user && document.visibilityState === 'visible' && !editing) sync(); }, 30000);
-  let lw = vp.clientWidth, lh = vp.clientHeight;
-  new ResizeObserver(() => { const w = vp.clientWidth, h = vp.clientHeight; if (lw && lh && doc){ view.tx += (w - lw)/2; view.ty += (h - lh)/2; applyView(); } lw = w; lh = h; }).observe(vp);
+
 })();
 </script>
 </body>
